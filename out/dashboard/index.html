@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">◉</div>
+    <div>
+      <h1>Token Launch Radar</h1>
+      <p class="tagline">Pre-token protocols ranked by what a launch would be worth — and how to farm each one.</p>
+    </div>
+  </div>
+  <div class="asof" id="asof"></div>
+</header>
+
+<main id="board-view">
+  <section class="stats" id="stats"></section>
+
+  <section class="leaders">
+    <h2>Top 10 by implied value</h2>
+    <div id="leaders"></div>
+  </section>
+
+  <section class="controls">
+    <input type="search" id="q" placeholder="Search protocol or slug…" aria-label="Search">
+    <select id="f-category" aria-label="Category"><option value="">All categories</option></select>
+    <select id="f-chain" aria-label="Chain"><option value="">All chains</option></select>
+    <label class="check"><input type="checkbox" id="f-watch"> Watchlist only</label>
+    <span class="count" id="count"></span>
+  </section>
+
+  <section class="table-wrap">
+    <table id="board">
+      <thead>
+        <tr>
+          <th data-sort="rank">#</th>
+          <th data-sort="name">Protocol</th>
+          <th data-sort="category">Category</th>
+          <th>Chains</th>
+          <th data-sort="tvl_usd" class="num">TVL</th>
+          <th data-sort="change_7d" class="num">7d %</th>
+          <th data-sort="implied_value_usd" class="num">Implied value</th>
+          <th data-sort="launch_odds" class="num">Launch odds</th>
+          <th data-sort="expected_value_usd" class="num">Expected value</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </section>
+
+  <section class="model" id="model">
+    <h2>How the model works</h2>
+    <div id="model-body"></div>
+    <p class="honest">Honesty notes: an implied value is this entry's own claim, fitted from the snapshot's
+    figures — it is not a prediction that a token will launch, or when. A protocol listed here
+    <em>records no token</em> in DefiLlama's data; that is not proof it has none. Protocols whose token
+    already trades, and wrapped, staked, bridged or exchange products of one that does, are excluded
+    by the house rule and never ranked.</p>
+  </section>
+</main>
+
+<main id="detail-view" hidden>
+  <p><a class="back" href="#/">← Back to the board</a></p>
+  <div id="detail"></div>
+</main>
+
+<footer>Built from the sealed DefiLlama snapshot only. No live data, no network calls.</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
